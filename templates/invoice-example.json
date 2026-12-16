@@ -1,0 +1,32 @@
+{
+  "name": "example-invoice",
+  "scale": 2.0,
+  "deskew": true,
+
+  "fields": [
+    {
+      "name": "invoice_no",
+      "region": [0.60, 0.10, 0.98, 0.17],
+      "type": "pattern",
+      "pattern": "INV-\\d{4}-\\d{4}",
+      "required": true
+    },
+    {
+      "name": "issue_date",
+      "region": [0.60, 0.25, 0.98, 0.33],
+      "type": "date"
+    },
+    {
+      "name": "total",
+      "region": [0.60, 0.73, 0.98, 0.81],
+      "type": "amount",
+      "required": true,
+      "min_agreement": 3
+    },
+    {
+      "name": "supplier",
+      "region": [0.03, 0.03, 0.40, 0.15],
+      "type": "text"
+    }
+  ]
+}

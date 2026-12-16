@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fieldscan"
+version = "0.1.0"
+description = "Extract typed fields from scanned documents, accepting a value only when independent preprocessing variants agree on it."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = [
+    "opencv-python>=4.9",
+    "numpy>=1.26",
+    "pytesseract>=0.3.10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "Pillow>=10.0"]
+
+[project.scripts]
+fieldscan = "fieldscan.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["fieldscan*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
